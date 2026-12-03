@@ -1,0 +1,70 @@
+# agent-skills
+
+**English** | [繁體中文](README.zh-TW.md)
+
+A growing collection of reusable Agent Skills managed with [`npx skills`](https://skills.sh/). Currently includes `to-html`, with more skills to be added over time.
+
+## Available Skills
+
+| Skill | Description | Docs |
+|---|---|---|
+| **to-html** | Convert Markdown documents, specs, or technical docs into clean, non-AI-slop (`unslop`) single-page HTML with shadow-free orthogonal SVG diagrams (`diagram-design`) and instant System / Light / Dark switching across 30 built-in theme pairs. | [English](skills/to-html/README.md) \| [繁體中文](skills/to-html/README.zh-TW.md) \| [SKILL.md](skills/to-html/SKILL.md) |
+
+---
+
+## Manage Skills with `npx skills`
+
+### Install
+
+```bash
+# List available skills in this repository
+npx skills add yaochangyu/agent-skills -l
+
+# Install a specific skill (e.g. to-html) globally
+npx skills add yaochangyu/agent-skills --skill to-html -g
+
+# Install all skills in this repository
+npx skills add yaochangyu/agent-skills --all
+
+# Install from a local clone (for development/testing)
+npx skills add . --skill to-html -g
+```
+
+### List, Update & Remove
+
+```bash
+# List installed skills (add -g for global)
+npx skills list -g
+
+# Update installed skills
+npx skills update -g
+
+# Remove a skill
+npx skills remove to-html -g
+```
+
+---
+
+## Repository Structure
+
+```text
+agent-skills/
+├── README.md                  # English repository overview
+├── README.zh-TW.md            # Traditional Chinese repository overview
+└── skills/
+    └── to-html/
+        ├── SKILL.md           # Skill definition and execution workflow
+        ├── AGENTS.md          # Maintenance, palette expansion, and test workflow
+        ├── README.md          # English documentation & 30 theme previews
+        ├── README.zh-TW.md    # Traditional Chinese documentation & 30 theme previews
+        ├── references/        # Theme palette library and fallback design rules
+        └── tests/             # Test fixture and light/dark preview screenshots
+```
+
+---
+
+## Maintenance & Testing
+
+Each skill defines its own maintenance, verification, and testing checklist in its `AGENTS.md`:
+
+- `to-html`: See [skills/to-html/AGENTS.md](skills/to-html/AGENTS.md) for WCAG 2.1 contrast checks, SVG geometry verification, Playwright screenshot generation, and README synchronization.
