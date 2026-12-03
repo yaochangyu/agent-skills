@@ -45,6 +45,19 @@ npx skills remove to-html -g
 
 ---
 
+## Prompt Usage Examples
+
+Once installed, trigger a skill directly by name or describe the matching task in your prompt:
+
+| Scenario | Example Prompt |
+|---|---|
+| **Convert a doc with default theme** | `Use to-html to convert docs/architecture.md into a single-page HTML.` |
+| **Specify a theme by number or name** | `Convert spec.md to HTML using to-html with theme #18 (Tokyo Night).` |
+| **Generate all 30 theme variants** | `Use to-html on guide.md and generate all 30 light/dark theme pairs.` |
+| **Operations / architecture report** | `Turn this runbook.md into a light/dark switchable HTML report with orthogonal SVG diagrams.` |
+
+---
+
 ## Repository Structure
 
 ```text
