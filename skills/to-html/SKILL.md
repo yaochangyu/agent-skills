@@ -21,9 +21,21 @@ description: 將指定的 Markdown、規格書或技術文件轉換為去 AI 味
 檢查目前環境是否已安裝 `diagram-design` 與 `unslop`（可查閱可用 skills 清單或 `~/.agents/skills/`、`~/.claude/skills/`）：
 - **兩者皆已安裝**：讀取兩者的 `SKILL.md` 規範並嚴格依循執行。
 - **缺少任一或兩者皆無**：
-  - 先告知使用者缺少哪個 skill 與安裝方式（例如透過 `find-skills` 或 `npx skills add` 安裝），並**直接列出選項讓使用者點選**：
+  - 先告知使用者缺少哪個 skill，並**直接列出選項讓使用者點選**：
     1. **不安裝，由 Agent 自行推演設計（建議）** → 立即載入 [references/fallback-design-rules.md](references/fallback-design-rules.md) 繼續執行
-    2. **暫停任務，我先安裝 `diagram-design`／`unslop`** → 提供安裝指令後暫停等待
+    2. **全域安裝缺少的 skill（所有專案可用）** → 執行下列「全域」指令，完成後重新檢查並繼續
+    3. **專案安裝缺少的 skill（僅限目前專案）** → 在專案根目錄執行下列「專案」指令，完成後重新檢查並繼續
+    4. **暫停任務，我自行安裝** → 提供下列指令後暫停等待
+  - 安裝指令（只列出缺少的那個；`-a '*'` 安裝到所有已支援的 agent）：
+
+    | 範圍 | 缺少的 skill | 指令 |
+    |---|---|---|
+    | 專案 | `unslop` | `npx skills add https://github.com/heydamir/unslop --skill unslop -y -a '*'` |
+    | 專案 | `diagram-design` | `npx skills add https://github.com/cathrynlavery/diagram-design --skill diagram-design -y -a '*'` |
+    | 全域 | `unslop` | `npx skills add https://github.com/heydamir/unslop --skill unslop -y -a '*' -g` |
+    | 全域 | `diagram-design` | `npx skills add https://github.com/cathrynlavery/diagram-design --skill diagram-design -y -a '*' -g` |
+
+  - 嚴禁自行搜尋其他來源的同名 skill，必須使用上表的來源。
   - 嚴禁要求使用者打字回覆，必須讓使用者點選或選號。
 
 ### 3. 選擇亮／暗雙主題風格
