@@ -20,26 +20,34 @@
 # 列出此倉庫目前提供的所有技能
 npx skills add yaochangyu/agent-skills -l
 
-# 全域安裝指定技能（例如 to-html）
+# 專案安裝（僅限目前專案，安裝至專案內的 skills 目錄）
+npx skills add yaochangyu/agent-skills --skill to-html
+
+# 全域安裝（所有專案皆可使用，安裝至使用者層級的 skills 目錄）
 npx skills add yaochangyu/agent-skills --skill to-html -g
 
-# 一次安裝此倉庫所有技能
+# 一次安裝此倉庫所有技能（專案／全域）
 npx skills add yaochangyu/agent-skills --all
+npx skills add yaochangyu/agent-skills --all -g
 
 # 從本機專案目錄安裝（開發／測試用）
-npx skills add . --skill to-html -g
+npx skills add . --skill to-html        # 專案
+npx skills add . --skill to-html -g     # 全域
 ```
 
 ### 查詢、更新與移除
 
 ```bash
-# 列出已安裝的技能（加上 -g 查看全域安裝）
+# 列出已安裝的技能（專案／全域）
+npx skills list
 npx skills list -g
 
-# 更新已安裝的技能
+# 更新已安裝的技能（專案／全域）
+npx skills update
 npx skills update -g
 
-# 移除指定技能
+# 移除指定技能（專案／全域）
+npx skills remove to-html
 npx skills remove to-html -g
 ```
 

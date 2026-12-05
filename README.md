@@ -20,26 +20,34 @@ A growing collection of reusable Agent Skills managed with [`npx skills`](https:
 # List available skills in this repository
 npx skills add yaochangyu/agent-skills -l
 
-# Install a specific skill (e.g. to-html) globally
+# Project install (current project only, into ./.agents/skills or the agent's project skills dir)
+npx skills add yaochangyu/agent-skills --skill to-html
+
+# Global install (available in every project, into the user-level skills dir)
 npx skills add yaochangyu/agent-skills --skill to-html -g
 
-# Install all skills in this repository
+# Install all skills in this repository (project / global)
 npx skills add yaochangyu/agent-skills --all
+npx skills add yaochangyu/agent-skills --all -g
 
 # Install from a local clone (for development/testing)
-npx skills add . --skill to-html -g
+npx skills add . --skill to-html        # project
+npx skills add . --skill to-html -g     # global
 ```
 
 ### List, Update & Remove
 
 ```bash
-# List installed skills (add -g for global)
+# List installed skills (project / global)
+npx skills list
 npx skills list -g
 
-# Update installed skills
+# Update installed skills (project / global)
+npx skills update
 npx skills update -g
 
-# Remove a skill
+# Remove a skill (project / global)
+npx skills remove to-html
 npx skills remove to-html -g
 ```
 
