@@ -44,7 +44,7 @@ description: 將指定的 Markdown、規格書或技術文件轉換為去 AI 味
   - 嚴禁自行搜尋其他來源的同名 skill，必須使用上表的來源。
   - 嚴禁要求使用者打字回覆，必須讓使用者點選或選號。
 - **選用 `archify` 時**：
-  1. 主頁面內嵌的 SVG 仍須套用本技能第 4 節的圖表規範（無陰影／漸層／發光、顏色一律引用 CSS 變數以便亮暗同步換色）；若 `archify` 預設樣式與此衝突，以本技能規範為準。
+  1. 主頁面內嵌的 SVG 仍須套用本技能第 4 節的圖表規範（無陰影／漸層／發光、顏色一律引用 CSS 變數以便亮暗同步換色）；若 `archify` 預設樣式與此衝突，以本技能規範為準。**配色必須依 [references/archify-theme-map.md](references/archify-theme-map.md) 把 archify 的變數與硬編碼色改為所選主題的 token，不得保留 archify 原生色盤。**對 Modal 內的完整檢視器，需在寫入 `srcdoc` 前注入覆寫樣式。
   2. 同時必須保留 `archify` 的互動檢視能力：將各張由 `archify finalize` 產出的完整原生互動 HTML（含 Live/Still 動態、Semantic Passport 節點檢視、Search/Focus 與縮放平移）內嵌保存於單頁內（例如 `<script type="application/json">` 或 `<template>`，確保單頁可獨立離線開啟），並在圖表容器提供「互動檢視」按鈕（或點擊圖表展開），於點擊時以全螢幕 Modal（`<dialog>` + `<iframe srcdoc>`）開啟完整 Archify 檢視器，且同步外層目前的亮／暗主題。
 
 ### 3. 選擇亮／暗雙主題風格
@@ -95,5 +95,6 @@ description: 將指定的 Markdown、規格書或技術文件轉換為去 AI 味
 - [ ] 亮色／深色／系統三段切換可正常運作，且 SVG 背景、框線、文字與箭頭同步換色。
 - [ ] 若選用 `diagram-design` 且環境有 `diagram-design/scripts/verify_geometry.py`，執行檢查確認為 `0 finding(s)`。
 - [ ] 若選用 `archify`，確認每張圖表皆可點擊展開完整的 Archify 互動檢視器 Modal，且亮／暗主題與外層同步。
+- [ ] 若選用 `archify`，切換亮／暗後，頁內 SVG 與 Modal 內檢視器的底色、節點色、箭頭色皆等於所選主題 token，未殘留 archify 原生 slate／emerald／violet 色。
 - [ ] 若來源文件含程式碼區塊，確認已具備語法高亮、token 顏色隨亮／暗主題同步切換，且離線開啟可正常顯示。
 - [ ] 原文所有核心事實、數字與表格皆完整保留。
