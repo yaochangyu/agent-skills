@@ -17,26 +17,33 @@ description: 將指定的 Markdown、規格書或技術文件轉換為去 AI 味
   - 檢查目前工作目錄是否有可轉換的 `.md`／文件檔；若無任何候選檔，或指定路徑不存在，立即明確提示使用者缺少來源檔並**終止任務**（絕不憑空編造內容）。
   - 若使用者未指定但工作目錄內已有 `.md` 檔，可先用選單列出候選檔案及「終止任務」選項供點選；使用者未選取來源檔即終止。
 
-### 2. 檢查相依技能（`diagram-design` 與 `unslop`）
-檢查目前環境是否已安裝 `diagram-design` 與 `unslop`（可查閱可用 skills 清單或 `~/.agents/skills/`、`~/.claude/skills/`）：
-- **兩者皆已安裝**：讀取兩者的 `SKILL.md` 規範並嚴格依循執行。
+### 2. 選擇圖表引擎並檢查相依技能
+**本步驟第一件事：先問使用者流程圖／架構圖要使用哪一種圖表引擎**（用選擇題點選，且必須在檢查或安裝任何相依技能之前詢問；僅當使用者在指令中已明確指定引擎時才可略過詢問）：
+  1. `(Recommended) diagram-design`：無陰影正交 SVG，規範嚴格，可用 `verify_geometry.py` 驗證幾何
+  2. `archify`：可探索式圖表引擎，支援架構、流程、時序、狀態、ERD 等多種圖型
+
+選定後**只檢查所選的那個引擎**與 `unslop` 是否已安裝（未被選的引擎不檢查、不安裝、不提示）（可查閱可用 skills 清單或 `~/.agents/skills/`、`~/.claude/skills/`）：
+- **皆已安裝**：讀取所選引擎與 `unslop` 的 `SKILL.md` 規範並嚴格依循執行。
 - **缺少任一或兩者皆無**：
   - 先告知使用者缺少哪個 skill，並**直接列出選項讓使用者點選**：
     1. **不安裝，由 Agent 自行推演設計（建議）** → 立即載入 [references/fallback-design-rules.md](references/fallback-design-rules.md) 繼續執行
     2. **全域安裝缺少的 skill（所有專案可用）** → 執行下列「全域」指令，完成後重新檢查並繼續
     3. **專案安裝缺少的 skill（僅限目前專案）** → 在專案根目錄執行下列「專案」指令，完成後重新檢查並繼續
     4. **暫停任務，我自行安裝** → 提供下列指令後暫停等待
-  - 安裝指令（只列出缺少的那個；`-a '*'` 安裝到所有已支援的 agent）：
+  - 安裝指令（只列出「所選引擎」與 `unslop` 中缺少的那個；`-a '*'` 安裝到所有已支援的 agent）：
 
     | 範圍 | 缺少的 skill | 指令 |
     |---|---|---|
     | 專案 | `unslop` | `npx skills add https://github.com/heydamir/unslop --skill unslop -y -a '*'` |
     | 專案 | `diagram-design` | `npx skills add https://github.com/cathrynlavery/diagram-design --skill diagram-design -y -a '*'` |
+    | 專案 | `archify` | `npx skills add tt-a1i/archify -y -a '*'` |
     | 全域 | `unslop` | `npx skills add https://github.com/heydamir/unslop --skill unslop -y -a '*' -g` |
     | 全域 | `diagram-design` | `npx skills add https://github.com/cathrynlavery/diagram-design --skill diagram-design -y -a '*' -g` |
+    | 全域 | `archify` | `npx skills add tt-a1i/archify -y -a '*' -g` |
 
   - 嚴禁自行搜尋其他來源的同名 skill，必須使用上表的來源。
   - 嚴禁要求使用者打字回覆，必須讓使用者點選或選號。
+- **選用 `archify` 時**：其產出的 SVG 仍須套用本技能第 4 節的圖表規範（無陰影／漸層／發光、顏色一律引用 CSS 變數以便亮暗同步換色）；若 `archify` 預設樣式與此衝突，以本技能規範為準。
 
 ### 3. 選擇亮／暗雙主題風格
 讀取 [references/themes.md](references/themes.md) 取得完整的 30 組「亮／暗雙主題配色名詞庫」：
@@ -70,7 +77,7 @@ description: 將指定的 Markdown、規格書或技術文件轉換為去 AI 味
    - 桌機版左側附固定式簡潔目錄（`240px`），支援捲動高亮當前章節；行動版改為頂部精簡列。
    - 完整保留來源文件所有核心事實、數據、時限、條文出處與待辦清單，不得擅自刪減或捏造數據。
 
-4. **圖表與去 AI 味（`diagram-design` ＋ `unslop`）**
+4. **圖表與去 AI 味（所選圖表引擎 `diagram-design`／`archify` ＋ `unslop`）**
    - 將原文中的系統架構、業務流程、合規應變或時程里程碑轉為 1–3 張**無陰影、無漸層、無發光**的內嵌 SVG 圖表。
    - SVG 嚴格遵守 4px 網格、正交圓角連線（`r=8`，箭頭先於節點繪製）、箭頭標籤墊底遮罩（`fill="var(--svg-paper)"`）、繁體中文 ≥ 12px 無襯線字體、每張圖最多 1–2 個強調色焦點。
    - 頁面移除所有 AI 裝飾套路（紫色漸層、發光光暈、漸層文字、卡片陰影、emoji 標籤、全大寫寬字距小標、無意義動畫）。
@@ -79,5 +86,5 @@ description: 將指定的 Markdown、規格書或技術文件轉換為去 AI 味
 在交付 HTML 前確認：
 - [ ] 副檔名確為 `.html`（未夾帶多餘中括號或符號）。
 - [ ] 亮色／深色／系統三段切換可正常運作，且 SVG 背景、框線、文字與箭頭同步換色。
-- [ ] 若環境有 `diagram-design/scripts/verify_geometry.py`，執行檢查確認為 `0 finding(s)`。
+- [ ] 若選用 `diagram-design` 且環境有 `diagram-design/scripts/verify_geometry.py`，執行檢查確認為 `0 finding(s)`。
 - [ ] 原文所有核心事實、數字與表格皆完整保留。
